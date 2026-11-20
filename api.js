@@ -7,7 +7,7 @@
   var API_URL = window.ISAAC_API_URL || 'PASTE_YOUR_WEB_APP_URL_HERE';
 
   var K_PASS = 'isaac-hq-pass', K_WHO = 'isaac-hq-who', K_CACHE = 'isaac-hq-cache';
-  var NAMES = ['Natali', 'Steve'];
+  var NAMES = ['Natali', 'Steve', 'Grana'];
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function $(id) { return document.getElementById(id); }

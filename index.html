@@ -100,6 +100,10 @@
       --feed-ink: #7E9FB3;
     }
     * { box-sizing: border-box; }
+    /* Stops iOS from zooming in when buttons are tapped quickly (the + and -
+       buttons especially). Pinch-to-zoom still works. */
+    html, body, * { touch-action: manipulation; }
+    button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     /* Everything is lowercase, by design. Form controls need it set explicitly. */
     body, button, input, select, textarea { text-transform: lowercase; }
     body {
@@ -309,6 +313,7 @@
       <div class="gate-who" id="gate-who">
         <button type="button" data-v="Natali">Natali</button>
         <button type="button" data-v="Steve">Steve</button>
+        <button type="button" data-v="Grana">Grana</button>
       </div>
       <label for="gate-pass">passcode</label>
       <input id="gate-pass" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
@@ -533,6 +538,7 @@
       <div class="settings-seg" id="seg-who">
         <button type="button" data-v="Natali" onclick="IsaacAuth.setWho('Natali');paintSettings()">Natali</button>
         <button type="button" data-v="Steve" onclick="IsaacAuth.setWho('Steve');paintSettings()">Steve</button>
+        <button type="button" data-v="Grana" onclick="IsaacAuth.setWho('Grana');paintSettings()">Grana</button>
       </div>
       <p class="srow-label">mode</p>
       <div class="settings-seg" id="seg-mode">
@@ -678,7 +684,7 @@
       updateThemeToggleIcon();
     })();
 
-    var USER_NAMES = {"natali.ryzhikova@gmail.com":"Natali","whoanatali@gmail.com":"Natali","redsocker42@gmail.com":"Steve","Natali":"Natali","Steve":"Steve"};
+    var USER_NAMES = {"natali.ryzhikova@gmail.com":"Natali","whoanatali@gmail.com":"Natali","redsocker42@gmail.com":"Steve","Natali":"Natali","Steve":"Steve","Grana":"Grana"};
     var events = [];
     var feedType = null, sourceType = null, formulaBrand = null;
     var pendingEditEvent = null;
