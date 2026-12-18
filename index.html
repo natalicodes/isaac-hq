@@ -46,9 +46,9 @@
       --surface-muted-rgb: 251, 247, 240;
       --save-bg: #DCEFDC;
       --save-text: #3F6B32;
-      --sleep-bg: #FFF3CF;
-      --sleep-text: #8A6D1F;
-      --sleep-ink: #8A6D1F;
+      --solid-bg: #FBDCC8;
+      --solid-text: #9A4A24;
+      --solid-ink: #9A4A24;
       --feed-ink: #1F5C7A;
     }
     @media (prefers-color-scheme: dark) {
@@ -70,9 +70,9 @@
         --isaac-badge-bg: #8FAE8F;
         --save-bg: #8FAE8F;
         --save-text: #16301A;
-        --sleep-bg: #D2B26A;
-        --sleep-text: #2E2208;
-        --sleep-ink: #D2B26A;
+        --solid-bg: #D9A07C;
+        --solid-text: #2E1608;
+        --solid-ink: #D9A07C;
         --feed-ink: #7E9FB3;
       }
     }
@@ -94,9 +94,9 @@
       --isaac-badge-bg: #8FAE8F;
       --save-bg: #8FAE8F;
       --save-text: #16301A;
-      --sleep-bg: #D2B26A;
-      --sleep-text: #2E2208;
-      --sleep-ink: #D2B26A;
+      --solid-bg: #D9A07C;
+      --solid-text: #2E1608;
+      --solid-ink: #D9A07C;
       --feed-ink: #7E9FB3;
     }
     * { box-sizing: border-box; }
@@ -179,11 +179,11 @@
     }
     .fixed-top-bar > * { pointer-events: auto; }
     .refresh-spin.spin span { display: inline-block; animation: spin 0.8s linear infinite; }
-    .stats-card { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; margin: 0; }
+    .stats-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; margin: 0; }
     .stats-card .stat { background: var(--surface); border-radius: 18px; padding: 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s ease, box-shadow 0.1s ease; }
     .stats-card .stat:active { transform: scale(0.96); box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
     .stats-card .stat p { margin: 0; }
-    .stats-card .stat:nth-child(1) { border-top: 6px solid var(--sleep-bg); }
+    .stats-card .stat:nth-child(1) { border-top: 6px solid var(--solid-bg); }
     .stats-card .stat:nth-child(2) { border-top: 6px solid var(--feed-bg); }
     .settings-scrim { position: fixed; inset: 0; z-index: 80; }
     .settings-pop { position: fixed; z-index: 81; width: 232px; background: var(--surface); border-radius: 20px; padding: 14px; box-shadow: 0 12px 36px rgba(0,0,0,0.25); border: 1px solid var(--border); }
@@ -200,32 +200,27 @@
     }
     #dashboard-bottom-bar .icon-btn { box-shadow: 0 6px 16px rgba(0,0,0,0.1); transition: transform 0.1s ease, box-shadow 0.1s ease; }
     #dashboard-bottom-bar .icon-btn:active { transform: scale(0.96); box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
-    /* White buttons with a pastel edge on top, so they don't blend into the timeline blocks */
+    /* White buttons with a pastel edge on top, so they stand out from the cards behind them */
     #dashboard-bottom-bar .icon-btn { background: var(--surface); color: var(--text); border-top: 6px solid transparent; box-shadow: 0 8px 20px rgba(0,0,0,0.13); }
-    #dashboard-bottom-bar .icon-btn.sleep { border-top-color: var(--sleep-bg); }
+    #dashboard-bottom-bar .icon-btn.solid { border-top-color: var(--solid-bg); }
     #dashboard-bottom-bar .icon-btn.feed { border-top-color: var(--feed-bg); }
     #dashboard-bottom-bar .icon-btn .btn-sub { color: var(--text-secondary); opacity: 1; }
     .log-badge { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .log-badge.feed { background: var(--feed-bg); color: var(--feed-text); }
     .log-badge svg { width: 18px; height: 18px; }
     .log-badge { font-size: calc(18px * var(--fs)); }
-    .icon-btn.sleep { background: var(--sleep-bg); color: var(--sleep-text); }
-    .log-badge.sleep { background: var(--sleep-bg); color: var(--sleep-text); }
-    .toggle-row.sleep-accent button.active { background: var(--sleep-bg); color: var(--sleep-text); border-color: transparent; font-weight: 700; }
+    .icon-btn.solid { background: var(--solid-bg); color: var(--solid-text); }
+    .log-badge.solid { background: var(--solid-bg); color: var(--solid-text); }
+    .toggle-row.solid-accent button.active { background: var(--solid-bg); color: var(--solid-text); border-color: transparent; font-weight: 700; }
     .delete-btn { background: var(--danger-bg); color: var(--danger-text); }
     .card { box-shadow: var(--shadow); }
     .card.has-trash { position: relative; }
     #view-log-feed .card { border-top: 7px solid var(--feed-bg); }
-    #view-log-sleep .card { border-top: 7px solid var(--sleep-bg); }
+    #view-log-solids .card { border-top: 7px solid var(--solid-bg); }
     .trash-btn { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: var(--danger-bg); color: var(--danger-text); display: flex; align-items: center; justify-content: center; }
     .trash-btn svg { width: 17px; height: 17px; }
     .confirm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
-    #view-dashboard { padding-bottom: 36px; display: flex; flex-direction: column; min-height: calc(100vh - 2.5rem); }
-    #view-dashboard.hv-list { display: block; min-height: 0; padding-bottom: 120px; }
-    #timeline-wrap { margin-top: auto; }
-    .view-switch { display: flex; gap: 4px; background: var(--surface); border-radius: 18px; padding: 4px; margin: 10px 0 0; box-shadow: var(--shadow); }
-    .view-switch button { flex: 1; background: transparent; color: var(--text-mid); border-radius: 14px; padding: 10px 0; font-size: calc(13px * var(--fs)); font-weight: 600; }
-    .view-switch button.active { background: var(--save-bg); color: var(--save-text); font-weight: 700; }
+    #view-dashboard { padding-bottom: 120px; }
     .round-btn { width: calc(30px * var(--fs)); height: calc(30px * var(--fs)); flex-shrink: 0; padding: 0; border-radius: 50%; background: var(--save-bg); color: var(--save-text); display: flex; align-items: center; justify-content: center; font-size: calc(14px * var(--fs)); font-weight: 700; line-height: 1; }
     .page-head { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; background: var(--surface-muted); margin: -1.25rem -1rem 10px; padding: 1.25rem 1rem 10px; }
     .page-title { margin: 0; font-size: calc(20px * var(--fs)); font-weight: 700; }
@@ -237,13 +232,12 @@
     .li-card { box-shadow: var(--shadow-low); }
     .li-card:active { transform: scale(0.98); }
     .li-card:has(.log-badge.feed) { border-top: 5px solid var(--feed-bg); }
-    .li-card:has(.log-badge.sleep) { border-top: 5px solid var(--sleep-bg); }
+    .li-card:has(.log-badge.solid) { border-top: 5px solid var(--solid-bg); }
     .li-body { flex: 1; min-width: 0; }
     .li-main { font-size: calc(15px * var(--fs)); font-weight: 700; color: var(--text-mid); }
     .li-sub { font-size: calc(12px * var(--fs)); color: var(--text-mid); }
     .li-pill { font-size: calc(13px * var(--fs)); font-weight: 700; border-radius: 12px; padding: 4px 10px; white-space: nowrap; }
     .li-pill.blank { background: transparent; color: var(--feed-ink); border: 1.5px dashed var(--feed-ink); padding: 2.5px 9px; }
-    .tl-block.feed.blank { outline: 2px dashed var(--feed-text); outline-offset: -3px; }
     .oz-stepper { display: flex; align-items: center; gap: 10px; }
     .oz-step { width: calc(54px * var(--fs)); height: calc(54px * var(--fs)); flex-shrink: 0; padding: 0; border-radius: 50%; background: var(--feed-bg); color: var(--feed-text); font-size: calc(28px * var(--fs)); font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; }
     .oz-step:active { transform: scale(0.94); }
@@ -253,53 +247,20 @@
     .oz-sheet-scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 70; }
     .oz-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 71; background: var(--surface); border-radius: 26px 26px 0 0; padding: 12px 16px calc(22px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 30px rgba(0,0,0,0.25); max-width: 560px; margin: 0 auto; }
     .li-pill.feed { background: var(--feed-bg); color: var(--feed-text); }
-    .li-pill.sleep { background: var(--sleep-bg); color: var(--sleep-text); }
-    .tl-wrap { position: relative; display: flex; gap: 44px; }
-    .tl-grid { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }
-    .tl-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--border); }
-    .tl-hour { position: absolute; left: 50%; font-size: calc(10px * var(--fs)); font-weight: 600; color: var(--text-muted); transform: translate(-50%, -50%); background: var(--surface-muted); padding: 0 4px; }
-    .tl-line.day { border-top-color: var(--text-muted); }
-    .tl-hour.day { color: var(--text-mid); font-weight: 700; }
-    .tl-now { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed var(--title-coral); }
-    .tl-now-label { position: absolute; left: 50%; font-size: calc(10px * var(--fs)); font-weight: 700; color: var(--title-coral); transform: translate(-50%, -50%); background: var(--surface-muted); padding: 0 4px; }
-    .tl-col { position: relative; flex: 1; min-width: 0; }
-    .tl-block { position: absolute; left: 0; right: 0; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; transition: transform 0.1s ease; }
-    .tl-block:active { transform: scale(0.97); }
-    .tl-block.feed { background: var(--surface); color: var(--text-secondary); border-top: 5px solid var(--feed-bg); box-shadow: var(--shadow-low); }
-    .tl-block.sleep { background: var(--surface); color: var(--text-secondary); border-top: 5px solid var(--sleep-bg); box-shadow: var(--shadow-low); }
-    .tl-block .tl-main { color: var(--text); }
-    .tl-main { font-size: calc(14px * var(--fs)); font-weight: 700; line-height: 1.15; white-space: nowrap; }
-    .tl-sub { font-size: calc(11px * var(--fs)); font-weight: 500; line-height: 1.15; white-space: nowrap; max-width: 100%; padding: 0 8px; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; }
-    .pattern-card { background: var(--surface); border-radius: 20px; padding: 14px 12px 12px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .wk { position: relative; }
-    .wk-grid { position: absolute; left: 0; right: 0; top: 18px; }
-    .wk-line { position: absolute; left: 0; right: 0; border-top: 1px solid var(--border); }
-    .wk-tick { position: absolute; left: 0; width: 26px; font-size: calc(9px * var(--fs)); color: var(--text-muted); line-height: 1; }
-    .wk-cols { display: flex; gap: 4px; margin-left: 28px; position: relative; }
-    .wk-col.usual-col { margin-left: 4px; padding-left: 6px; border-left: 1px solid var(--border); }
-    .wk-col { flex: 1; min-width: 0; }
-    .wk-head { text-align: center; font-size: calc(10px * var(--fs)); color: var(--text-mid); height: 18px; line-height: 18px; }
-    .wk-head.today { font-weight: 700; }
-    .wk-head.usual { color: var(--text-muted); }
-    .wk-track { position: relative; }
-    .wk-blk { position: absolute; left: 0; right: 0; border-radius: 7px; background: var(--sleep-bg); }
-    .wk-blk.usual { background: transparent; border: 1.5px dashed var(--text-muted); }
-    .wk-tot { text-align: center; font-size: calc(10px * var(--fs)); font-weight: 700; color: var(--text-mid); margin-top: 4px; }
-    .ud-card { background: var(--surface); border-radius: 20px; padding: 6px 16px; border-top: 6px solid var(--sleep-bg); box-shadow: var(--shadow); }
-    #view-trends .pattern-card { border-top: 6px solid var(--sleep-bg); }
-    #view-trends .trend-card:has(.log-badge.sleep) { border-top: 6px solid var(--sleep-bg); }
+    .li-pill.solid { background: var(--solid-bg); color: var(--solid-text); max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
+    .ud-card { background: var(--surface); border-radius: 20px; padding: 6px 16px; border-top: 6px solid var(--solid-bg); box-shadow: var(--shadow); }
+    #view-trends .trend-card:has(.log-badge.solid) { border-top: 6px solid var(--solid-bg); }
     #view-trends .trend-card:has(.log-badge.feed) { border-top: 6px solid var(--feed-bg); }
     .ud-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: calc(14px * var(--fs)); }
     .ud-row:last-child { border-bottom: 0; }
     .ud-row .k { display: flex; align-items: center; gap: 8px; color: var(--text-mid); }
-    .ud-row .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sleep-bg); border: 1.5px solid var(--sleep-text); }
-    .ud-row .dot.none { display: none; }
-    .ud-row .dot.wake { background: var(--isaac-badge-bg); border-color: var(--save-text, #3F6B32); }
-    .ud-row .dot.bed { background: var(--feed-bg); border-color: var(--feed-text); }
     .ud-row .v { font-weight: 700; }
+    .ud-hint { font-size: calc(12px * var(--fs)); color: var(--text-muted); margin: 6px 0 16px; }
+    .ud-hint.warn { color: var(--solid-ink); font-weight: 600; }
+    .stats-card .stat { min-width: 0; }
+    .stats-card .stat > div:last-child { min-width: 0; }
+    .stats-card .stat p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ud-row .v.soft { font-weight: 600; color: var(--text-mid); }
-    .wk-sub { text-align: center; font-size: calc(8px * var(--fs)); color: var(--text-muted); white-space: nowrap; letter-spacing: -0.2px; }
-    .chip { background: var(--sleep-bg); color: var(--sleep-text); border-radius: 12px; padding: 6px 12px; font-size: calc(12px * var(--fs)); font-weight: 600; }
     .hidden { display: none !important; }
     .error { font-size: calc(13px * var(--fs)); color: var(--danger); margin: 0 0 12px; }
   </style>
@@ -341,10 +302,10 @@
 
       <div class="stats-card">
         <div class="stat" onclick="showView('trends')">
-          <div class="log-badge sleep">💤</div>
+          <div class="log-badge solid">🥣</div>
           <div style="text-align:left;">
-            <p class="stat-value" id="last24-sleep">—</p>
-            <p class="stat-sub">last 24h</p>
+            <p class="stat-value" id="foods-stat-value">—</p>
+            <p class="stat-sub">tried so far</p>
           </div>
         </div>
         <div class="stat" onclick="showView('trends')">
@@ -355,28 +316,19 @@
           </div>
         </div>
       </div>
-      <div class="view-switch">
-        <button type="button" id="vs-timeline" class="active" onclick="setHomeView('timeline')">timeline</button>
-        <button type="button" id="vs-list" onclick="setHomeView('list')">list</button>
-      </div>
       </div>
       <div id="top-spacer"></div>
 
-      <div id="timeline-wrap">
-      <button id="show-more-btn" class="hidden" style="width:100%;background:transparent;color:var(--text-muted);font-size: calc(20px * var(--fs));letter-spacing:2px;padding:12px 6px;margin-bottom:4px;" onclick="showOlderLogs()">···</button>
-      <div id="today-list"><p style="color:var(--text-muted);font-size: calc(14px * var(--fs));">Loading…</p></div>
-      </div>
-
-      <div id="list-wrap" class="hidden">
-        <div id="list-items"></div>
+      <div id="list-wrap">
+        <div id="list-items"><p style="color:var(--text-muted);font-size: calc(14px * var(--fs));">Loading…</p></div>
       <button id="list-more-btn" class="hidden" style="width:100%;background:transparent;color:var(--text-muted);font-size: calc(20px * var(--fs));letter-spacing:2px;padding:12px 6px;margin-top:4px;" onclick="showOlderLogs()">···</button>
       </div>
 
       <div id="dashboard-bottom-bar" class="fixed-bottom-bar">
         <div style="position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;">
-          <button id="sleep-btn" class="icon-btn sleep" style="width:100%;" onclick="toggleSleep()">
-            <span id="sleep-btn-label">Sleep</span>
-            <span id="since-sleep-btn-sub" class="btn-sub">—</span>
+          <button id="solids-btn" class="icon-btn solid" style="width:100%;" onclick="showView('log-solids')">
+            <span>Log Solids</span>
+            <span id="since-solids-btn-sub" class="btn-sub">—</span>
           </button>
           <button class="icon-btn feed" style="width:100%;" onclick="showView('log-feed')">
             <span>Log Feed</span>
@@ -447,39 +399,35 @@
       </div>
     </div>
 
-    <!-- Log sleep -->
-    <div id="view-log-sleep" class="hidden">
+    <!-- Log solids -->
+    <div id="view-log-solids" class="hidden">
       <div class="card has-trash">
-        <button type="button" id="sleep-trash-btn" class="trash-btn hidden" aria-label="Delete entry" onclick="askDelete('sleep')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></button>
-        <p id="sleep-form-title" style="font-size: calc(16px * var(--fs));font-weight:500;margin:0 0 4px;">Log Sleep</p>
-        <p id="sleep-form-subtitle" style="font-size: calc(13px * var(--fs));color:var(--text-mid);margin:0 0 16px;">Add a nap you forgot to track</p>
+        <button type="button" id="solids-trash-btn" class="trash-btn hidden" aria-label="Delete entry" onclick="askDelete('solids')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></button>
+        <p id="solids-form-title" style="font-size: calc(16px * var(--fs));font-weight:500;margin:0 0 4px;">Log Solids</p>
+        <p id="solids-form-subtitle" style="font-size: calc(13px * var(--fs));color:var(--text-mid);margin:0 0 16px;">What did Isaac eat?</p>
 
-        <label>Fell asleep</label>
-        <input type="datetime-local" id="sleepstart-datetime" class="desktop-time" oninput="updateSleepDuration()" style="margin-bottom:16px;">
+        <label>Time</label>
+        <input type="datetime-local" id="solids-datetime" class="desktop-time" style="margin-bottom:16px;">
         <div class="touch-time">
-          <button type="button" class="time-trigger" id="sleepstart-time-display" onclick="openPicker('sleepstart')" style="margin-bottom:16px;">Today</button>
-          <input type="hidden" id="sleepstart-date">
-          <input type="hidden" id="sleepstart-time-only">
+          <button type="button" class="time-trigger" id="solids-time-display" onclick="openPicker('solids')" style="margin-bottom:16px;">Today</button>
+          <input type="hidden" id="solids-date">
+          <input type="hidden" id="solids-time-only">
         </div>
 
-        <div id="sleep-end-wrap">
-          <label>Woke up</label>
-          <input type="datetime-local" id="sleepend-datetime" class="desktop-time" oninput="updateSleepDuration()" style="margin-bottom:16px;">
-          <div class="touch-time">
-            <button type="button" class="time-trigger" id="sleepend-time-display" onclick="openPicker('sleepend')" style="margin-bottom:16px;">Today</button>
-            <input type="hidden" id="sleepend-date">
-            <input type="hidden" id="sleepend-time-only">
-          </div>
+        <label for="solids-food">Food</label>
+        <input type="text" id="solids-food" list="solids-food-list" oninput="updateNewHint()" maxlength="120" placeholder="e.g. banana, oatmeal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        <datalist id="solids-food-list"></datalist>
+        <p class="ud-hint" style="margin-bottom:4px;">separate foods with commas</p>
+        <p class="ud-hint hidden" id="solids-newhint" style="margin-top:0;"></p>
+
+        <label>Mixed with formula?</label>
+        <div class="toggle-row solid-accent" style="grid-template-columns:1fr 1fr;" id="solids-mixed-toggle">
+          <button type="button" data-val="plain" onclick="setSolidsMixed(false)">No</button>
+          <button type="button" data-val="mixed" onclick="setSolidsMixed(true)">Yes</button>
         </div>
 
-        <div class="toggle-row sleep-accent" style="grid-template-columns:1fr;">
-          <button type="button" id="sleep-ongoing-btn" onclick="setSleepOngoing(!sleepOngoing)">Still sleeping</button>
-        </div>
-
-        <p id="sleep-duration" style="text-align:center;font-size: calc(14px * var(--fs));font-weight:700;color:var(--text-mid);margin:0 0 12px;min-height:20px;"></p>
-
-        <p id="sleep-error" class="error hidden"></p>
-        <button type="button" id="sleep-save-btn" style="width:100%;font-weight:500;margin-bottom:8px;background:var(--save-bg);color:var(--save-text);" onclick="saveSleep()">Save</button>
+        <p id="solids-error" class="error hidden"></p>
+        <button type="button" id="solids-save-btn" style="width:100%;font-weight:500;margin-bottom:8px;background:var(--save-bg);color:var(--save-text);" onclick="saveSolids()">Save</button>
         <button style="width:100%;font-weight:500;color:var(--text-mid);" onclick="showView('dashboard')">Cancel</button>
       </div>
     </div>
@@ -495,10 +443,10 @@
       <p style="font-size: calc(13px * var(--fs));color:var(--text-mid);font-weight:600;margin-bottom:8px;">Today</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
         <div class="trend-card static">
-          <div class="log-badge sleep">💤</div>
+          <div class="log-badge solid">🥣</div>
           <div style="text-align:left;">
-            <p class="stat-value" id="trend-today-sleep">—</p>
-            <p class="stat-sub">sleep</p>
+            <p class="stat-value" id="trend-today-solids">—</p>
+            <p class="stat-sub">solids</p>
           </div>
         </div>
         <div class="trend-card static">
@@ -510,14 +458,12 @@
         </div>
       </div>
 
-      <p style="font-size: calc(13px * var(--fs));color:var(--text-mid);font-weight:600;margin-bottom:8px;">Sleep pattern</p>
-      <div class="pattern-card">
-        <div id="pattern-rows"></div>
-      </div>
+      <p id="foods-title" style="font-size: calc(13px * var(--fs));color:var(--text-mid);font-weight:600;margin-bottom:2px;">Foods so far</p>
+      <p id="foods-rule" class="ud-hint" style="margin:0 0 4px;"></p>
+      <p id="foods-status" style="font-size: calc(14px * var(--fs));font-weight:700;color:var(--text);margin:0 0 8px;"></p>
+      <div id="foods-list" style="margin-bottom:16px;"></div>
 
-      <p style="font-size: calc(13px * var(--fs));color:var(--text-mid);font-weight:600;margin-bottom:8px;">Usual day</p>
-      <div id="usual-day" style="margin-bottom:16px;"></div>
-
+      <p style="font-size: calc(13px * var(--fs));color:var(--text-mid);font-weight:600;margin-bottom:8px;">Day by day</p>
       <div id="trends-list"></div>
       <button id="trends-show-more-btn" class="hidden" style="width:100%;background:transparent;color:var(--text-muted);font-size: calc(20px * var(--fs));letter-spacing:2px;padding:12px 6px;margin-top:8px;margin-bottom:16px;" onclick="showMoreTrendDays()">···</button>
 
@@ -696,7 +642,7 @@
       if (!e) return;
       if (e._row < 0) { alert('Still saving this one, try again in a moment.'); return; }
       pendingEditEvent = e;
-      showView(e.type === 'sleep' ? 'log-sleep' : 'log-feed');
+      showView(e.type === 'solids' ? 'log-solids' : 'log-feed');
     }
 
     function nowLocalParts() {
@@ -747,6 +693,7 @@
       var dateVal = document.getElementById(target + '-date').value;
       var timeVal = document.getElementById(target + '-time-only').value;
       document.getElementById(target + '-time-display').textContent = formatTimeDisplay(dateVal, timeVal);
+      if (target === 'solids' && typeof updateNewHint === 'function') updateNewHint();
     }
 
     var PICKER_DAYS_BACK = 100;
@@ -863,7 +810,7 @@
       }
 
       var doneBtn = document.getElementById('picker-done-btn');
-      doneBtn.style.color = target.indexOf('sleep') === 0 ? 'var(--sleep-ink)' : 'var(--feed-ink)';
+      doneBtn.style.color = target.indexOf('solids') === 0 ? 'var(--solid-ink)' : 'var(--feed-ink)';
 
       document.getElementById('picker-overlay').classList.remove('hidden');
 
@@ -898,7 +845,6 @@
       document.getElementById(target + '-date').value = dateVal;
       document.getElementById(target + '-time-only').value = hh + ':' + mm;
       updateTimeDisplay(target);
-      if (target.indexOf('sleep') === 0) updateSleepDuration();
       pickerTarget = null;
     }
 
@@ -910,11 +856,11 @@
     }
 
     function showView(name) {
-      ['dashboard', 'log-feed', 'log-sleep', 'trends'].forEach(function (v) {
+      ['dashboard', 'log-feed', 'log-solids', 'trends'].forEach(function (v) {
         document.getElementById('view-' + v).classList.toggle('hidden', v !== name);
       });
       if (name === 'log-feed') openFeedForm();
-      if (name === 'log-sleep') openSleepForm();
+      if (name === 'log-solids') openSolidsForm();
       if (name === 'trends') { renderTrends(); refreshForTrends(); }
       if (name === 'dashboard') { loadDashboard(); scrollHome(); } else window.scrollTo(0, 0);
       var shown = document.getElementById('view-' + name);
@@ -952,39 +898,21 @@
     }
 
     var HOUR_MS = 3600000, DAY_MS = 86400000;
-    var PX_PER_HOUR = 44, BLOCK_MIN_H = 44, TL_OFFSET = 10;
 
     function tsMs(ts) { return new Date(ts).getTime(); }
-    function sleepEndMs(e) { return e.end_timestamp ? tsMs(e.end_timestamp) : Date.now(); }
+    var lastFeedTs = null, lastSolidsTs = null;
 
-    function currentOpenSleep() {
-      return events.find(function (e) { return e.type === 'sleep' && !e.end_timestamp; }) || null;
+    // Newest feed and newest solids entry, for the "since" labels on the buttons.
+    function updateLastTimes() {
+      var lf = events.find(function (e) { return e.type === 'feeding'; });
+      var ls = events.find(function (e) { return e.type === 'solids'; });
+      lastFeedTs = lf && lf.timestamp;
+      lastSolidsTs = ls && ls.timestamp;
     }
-
-    function lastSleepEndMs() {
-      var ends = events.filter(function (e) { return e.type === 'sleep' && e.end_timestamp; })
-        .map(function (e) { return tsMs(e.end_timestamp); });
-      return ends.length ? Math.max.apply(null, ends) : null;
-    }
-
-    var lastFeedTs = null;
 
     function updateSinceLabels() {
       document.getElementById('since-feed-btn-sub').textContent = lastFeedTs ? timeSince(lastFeedTs) + ' ago' : '—';
-      var open = currentOpenSleep();
-      var btn = document.getElementById('sleep-btn');
-      var label = document.getElementById('sleep-btn-label');
-      var sub = document.getElementById('since-sleep-btn-sub');
-      if (btn.dataset.busy === '1') return;
-      btn.classList.toggle('live', !!open);
-      if (open) {
-        label.textContent = 'Wake up';
-        sub.textContent = 'Asleep ' + timeSince(open.timestamp);
-      } else {
-        label.textContent = 'Sleep';
-        var le = lastSleepEndMs();
-        sub.textContent = le ? 'Awake ' + timeSince(le) : '—';
-      }
+      document.getElementById('since-solids-btn-sub').textContent = lastSolidsTs ? timeSince(lastSolidsTs) + ' ago' : '—';
     }
 
     if (!window.__sinceInterval) {
@@ -1022,121 +950,25 @@
       return esc(capitalize(e.source)) || 'Bottle';
     }
 
-    function layoutColumn(blocks) {
-      blocks.sort(function (a, b) { return a.top - b.top; });
-      var lastBottom = -1000, maxBottom = 0;
-      blocks.forEach(function (b) {
-        if (b.top < lastBottom + 3) b.top = lastBottom + 3;
-        lastBottom = b.top + b.height;
-        if (lastBottom > maxBottom) maxBottom = lastBottom;
-      });
-      return maxBottom;
-    }
-
     var RECENT_ROWS = 60;
     var olderEventsCache = null;
     var extraDays = 0;
-    var lastTimelineTopMs = 0;
-
-    function ceilHourMs(ms) {
-      var d = new Date(ms);
-      if (d.getMinutes() || d.getSeconds() || d.getMilliseconds()) d.setHours(d.getHours() + 1);
-      d.setMinutes(0, 0, 0);
-      return d.getTime();
-    }
-
-    function baseHoursBack() {
-      // Taller than the screen, so the "···" starts just above the fold.
-      return Math.max(14, Math.ceil(window.innerHeight / PX_PER_HOUR) + 2);
-    }
-
-    function dayChipLabel(ms) {
-      var todayStart = startOfDayMs(Date.now());
-      if (startOfDayMs(ms) === todayStart) return 'Today';
-      return new Date(ms).toLocaleDateString([], { weekday: 'short' });
-    }
-
-    function buildTimeline(evs, hoursBack) {
-      var now = Date.now();
-      var maxEnd = now;
-      evs.forEach(function (e) { if (e.type === 'feeding') maxEnd = Math.max(maxEnd, tsMs(e.timestamp) + HOUR_MS); });
-      var bottomMs = Math.max(now + 10 * 60000, maxEnd);
-      var topMs = bottomMs - hoursBack * HOUR_MS;
-      lastTimelineTopMs = topMs;
-
-      function yOf(ms) { return (ms - topMs) / HOUR_MS * PX_PER_HOUR + TL_OFFSET; }
-
-      var sleeps = [], feeds = [];
-      evs.forEach(function (e) {
-        var s = tsMs(e.timestamp);
-        if (e.type === 'sleep') {
-          var en = sleepEndMs(e);
-          if (en <= topMs || s >= bottomMs) return;
-          sleeps.push({ e: e, s: Math.max(s, topMs), en: Math.min(en, bottomMs) });
-        } else if (e.type === 'feeding') {
-          if (s < topMs || s >= bottomMs) return;
-          feeds.push({ e: e, s: s, en: Math.min(s + HOUR_MS, bottomMs) });
-        }
-      });
-
-      var sleepBlocks = sleeps.map(function (x) {
-        var fullMins = (sleepEndMs(x.e) - tsMs(x.e.timestamp)) / 60000;
-        var h = Math.max((x.en - x.s) / HOUR_MS * PX_PER_HOUR, BLOCK_MIN_H) - 2;
-        var open = !x.e.end_timestamp;
-        var span = fmtClock(tsMs(x.e.timestamp)) + ' – ' + (open ? 'now' : fmtClock(tsMs(x.e.end_timestamp)));
-        return { top: yOf(x.s) + 1, height: h, cls: 'sleep' + (open ? ' live' : ''), row: Number(x.e._row) || 0, main: fmtDur(fullMins), sub: span };
-      });
-      var feedBlocks = feeds.map(function (x) {
-        return { top: yOf(x.s) + 1, height: BLOCK_MIN_H - 2, cls: 'feed' + (isBlankOz(x.e) && x.e.subtype === 'bottle' ? ' blank' : ''), blank: isBlankOz(x.e), row: Number(x.e._row) || 0, main: fmtClock(x.s), sub: feedMainLabel(x.e) + ' · ' + feedSourceLabel(x.e) };
-      });
-      var hSleep = layoutColumn(sleepBlocks), hFeed = layoutColumn(feedBlocks);
-      var totalH = Math.max(hSleep, hFeed, (bottomMs - topMs) / HOUR_MS * PX_PER_HOUR + TL_OFFSET) + 6;
-
-      function colHtml(blocks, tappable) {
-        var tap = tappable ? ' onclick="tapSleepColumn(event,' + topMs + ')"' : '';
-        return '<div class="tl-col" style="height:' + totalH + 'px;"' + tap + '>' + blocks.map(function (b) {
-          return '<div class="tl-block ' + b.cls + '" onclick="event.stopPropagation();' + (b.blank ? 'quickOz(' : 'editEvent(') + b.row + ')" style="top:' + b.top + 'px;height:' + b.height + 'px;">' +
-            '<span class="tl-main">' + b.main + '</span><span class="tl-sub">' + b.sub + '</span></div>';
-        }).join('') + '</div>';
-      }
-
-      var grid = '';
-      for (var t = ceilHourMs(topMs); t <= bottomMs; t += HOUR_MS) {
-        var y = yOf(t);
-        var d = new Date(t);
-        var hr = d.getHours();
-        var isMidnight = hr === 0;
-        var lab = isMidnight ? dayChipLabel(t) : ((hr % 12 === 0 ? 12 : hr % 12) + (hr >= 12 ? 'p' : 'a'));
-        var nearNow = Math.abs(t - now) < 0.3 * HOUR_MS;
-        grid += '<div class="tl-line' + (isMidnight ? ' day' : '') + '" style="top:' + y + 'px;"></div>' +
-          (nearNow ? '' : '<span class="tl-hour' + (isMidnight ? ' day' : '') + '" style="top:' + y + 'px;">' + lab + '</span>');
-      }
-      var ny = yOf(now);
-      grid += '<div class="tl-now" style="top:' + ny + 'px;"></div><span class="tl-now-label" style="top:' + ny + 'px;">now</span>';
-
-      return '<div class="tl-wrap" style="height:' + totalH + 'px;"><div class="tl-grid">' + grid + '</div>' +
-        colHtml(sleepBlocks, true) + colHtml(feedBlocks, false) + '</div>';
-    }
 
     function indexEvents(list) {
       list.forEach(function (e) { eventLookup[e._row] = e; });
     }
 
-    function sleepMinutesInRange(evs, fromMs, toMs) {
-      var total = 0;
-      evs.forEach(function (e) {
-        if (e.type !== 'sleep') return;
-        var s = Math.max(tsMs(e.timestamp), fromMs), en = Math.min(sleepEndMs(e), toMs);
-        if (en > s) total += (en - s) / 60000;
-      });
-      return total;
+    function solidsInRange(evs, fromMs, toMs) {
+      return evs.filter(function (e) { var t = tsMs(e.timestamp); return e.type === 'solids' && t >= fromMs && t < toMs; }).length;
     }
+
+    function solidsLabel(n) { return n + (n === 1 ? ' solid' : ' solids'); }
 
     function usableEvents(list) {
-      return list.filter(function (e) { return e.type === 'sleep' || e.type === 'feeding'; });
+      return list.filter(function (e) { return e.type === 'solids' || e.type === 'feeding'; });
     }
 
-    function timelineSource() {
+    function listSource() {
       if (!olderEventsCache) return events;
       var byRow = {};
       usableEvents(olderEventsCache).forEach(function (e) { byRow[e._row] = e; });
@@ -1144,27 +976,15 @@
       return Object.keys(byRow).map(function (k) { return byRow[k]; });
     }
 
-    function isNearBottom() {
-      return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80;
-    }
-
     function isNearTop() {
       return window.scrollY < 80;
-    }
-
-    function scrollToBottom() {
-      window.scrollTo(0, document.documentElement.scrollHeight);
     }
 
     function scrollToTop() {
       window.scrollTo(0, 0);
     }
 
-    // The timeline reads from the bottom up (newest at the bottom); the list
-    // reads from the top down (newest at the top).
-    function scrollHome() {
-      if (homeView === 'timeline') scrollToBottom(); else scrollToTop();
-    }
+    function scrollHome() { scrollToTop(); }
 
     function syncTopSpacer() {
       var bar = document.getElementById('dashboard-top-bar');
@@ -1175,28 +995,53 @@
     window.addEventListener('load', syncTopSpacer);
 
     function renderToday() {
-      var src = timelineSource();
+      var src = listSource();
       indexEvents(src);
       var now = Date.now();
-      document.getElementById('last24-sleep').textContent = fmtDur(sleepMinutesInRange(events, now - DAY_MS, now));
       var oz = events.filter(function (e) { return e.type === 'feeding' && tsMs(e.timestamp) >= now - DAY_MS; })
         .reduce(function (sum, e) { var v = parseFloat(e.amount_oz); return sum + (isNaN(v) ? 0 : v); }, 0);
       document.getElementById('last24-oz').textContent = (Math.round(oz * 100) / 100) + 'oz';
+      paintFoodCount();
 
       syncTopSpacer();
-      var stick = homeView === 'timeline' ? isNearBottom() : isNearTop();
-      if (homeView === 'timeline') renderTimelineView(src); else renderListView(src);
+      var stick = isNearTop();
+      renderListView(src);
       updateSinceLabels();
-      if (stick) scrollHome();
+      if (stick) scrollToTop();
     }
 
-    function renderTimelineView(src) {
-      var hoursBack = baseHoursBack() + extraDays * 24;
-      document.getElementById('today-list').innerHTML = buildTimeline(src, hoursBack);
+    function ordinal(n) {
+      var r = n % 100;
+      if (r >= 11 && r <= 13) return n + 'th';
+      return n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+    }
 
-      var earliest = src.length ? Math.min.apply(null, src.map(function (e) { return tsMs(e.timestamp); })) : Infinity;
-      var more = earliest < lastTimelineTopMs || (!olderEventsCache && events.length >= RECENT_ROWS - 2);
-      document.getElementById('show-more-btn').classList.toggle('hidden', !more);
+    // For every solids entry: which try is it for each food in it (1st, 2nd, ...)?
+    // Needs the full history, so it stays empty until that has loaded.
+    function tryNumbers() {
+      var out = {};
+      if (!solidsLoaded) return out;
+      var count = {};
+      allSolids().sort(function (a, b) { return tsMs(a.timestamp) - tsMs(b.timestamp); }).forEach(function (e) {
+        var seen = {}, list = [];
+        splitFoods(e.food).forEach(function (f) {
+          var k = f.toLowerCase();
+          if (seen[k]) return;
+          seen[k] = 1; count[k] = (count[k] || 0) + 1;
+          list.push({ name: f, n: count[k] });
+        });
+        out[e.timestamp + '|' + e.food] = list;
+      });
+      return out;
+    }
+
+    // Under the food name: "3rd try" (or "banana 3rd · oatmeal 1st"), plus "with formula".
+    function solidsSub(e, tries) {
+      var list = tries[e.timestamp + '|' + e.food] || [], bits = [];
+      if (list.length === 1) bits.push(ordinal(list[0].n) + ' try');
+      else if (list.length > 1) bits.push(list.map(function (x) { return esc(x.name) + ' ' + ordinal(x.n); }).join(' · '));
+      if (e.subtype === 'mixed') bits.push('with formula');
+      return bits.join(' · ');
     }
 
     // List view: newest first, one card per entry, grouped by day with daily totals.
@@ -1212,22 +1057,23 @@
       var shown = src.filter(function (e) { return tsMs(e.timestamp) >= fromMs; })
         .sort(function (a, b) { return tsMs(b.timestamp) - tsMs(a.timestamp); });
       var html = '', lastDay = null;
+      var tries = tryNumbers();
       shown.forEach(function (e) {
         var dayMs = startOfDayMs(tsMs(e.timestamp));
         if (dayMs !== lastDay) {
           lastDay = dayMs;
           var sum = computeDaySummary(dayMs, src);
-          html += '<div class="day-head"><b>' + dayHeadLabel(dayMs) + '</b><span>' + sum.oz + 'oz · ' + fmtDur(sum.sleepMin) + ' sleep</span></div>';
+          html += '<div class="day-head"><b>' + dayHeadLabel(dayMs) + '</b><span>' + sum.oz + 'oz · ' + solidsLabel(sum.solids) + '</span></div>';
         }
         var feed = e.type === 'feeding';
-        var open = !feed && !e.end_timestamp;
-        var main = fmtClock(tsMs(e.timestamp)) + (feed ? '' : ' – ' + (open ? 'now' : fmtClock(tsMs(e.end_timestamp))));
-        var sub = feed ? feedSourceLabel(e) : (open ? 'asleep now' : 'sleep');
-        var pill = feed ? feedMainLabel(e) : fmtDur((sleepEndMs(e) - tsMs(e.timestamp)) / 60000);
-        var cls = feed ? 'feed' : 'sleep';
+        var main = fmtClock(tsMs(e.timestamp));
+        var sub, pill;
+        if (feed) { sub = feedSourceLabel(e); pill = feedMainLabel(e); }
+        else { pill = esc(e.food || 'solids'); sub = solidsSub(e, tries); }
+        var cls = feed ? 'feed' : 'solid';
         var blank = isBlankOz(e);
         html += '<div class="li-card" onclick="' + (blank ? 'quickOz(' : 'editEvent(') + (Number(e._row) || 0) + ')">' +
-          '<div class="log-badge ' + cls + '">' + (feed ? '🍼' : '💤') + '</div>' +
+          '<div class="log-badge ' + cls + '">' + (feed ? '🍼' : '🥣') + '</div>' +
           '<div class="li-body"><div class="li-main">' + main + '</div><div class="li-sub">' + sub + '</div></div>' +
           '<span class="li-pill ' + (blank && e.subtype === 'bottle' ? 'blank' : cls) + '">' + pill + '</span></div>';
       });
@@ -1238,35 +1084,12 @@
       document.getElementById('list-more-btn').classList.toggle('hidden', !more);
     }
 
-    var HOMEVIEW_KEY = 'isaac-hq-homeview';
-    var homeView = 'timeline';
-    try { if (localStorage.getItem(HOMEVIEW_KEY) === 'list') homeView = 'list'; } catch (e) {}
-
-    function applyHomeView() {
-      document.getElementById('timeline-wrap').classList.toggle('hidden', homeView !== 'timeline');
-      document.getElementById('list-wrap').classList.toggle('hidden', homeView !== 'list');
-      document.getElementById('vs-timeline').classList.toggle('active', homeView === 'timeline');
-      document.getElementById('vs-list').classList.toggle('active', homeView === 'list');
-      document.getElementById('view-dashboard').classList.toggle('hv-list', homeView === 'list');
-    }
-
-    function setHomeView(v) {
-      if (v === homeView) return;
-      homeView = v;
-      try { localStorage.setItem(HOMEVIEW_KEY, v); } catch (e) {}
-      applyHomeView();
-      if (events.length) renderToday();
-      scrollHome();
-    }
-
     function resetMoreBtns() {
-      ['show-more-btn', 'list-more-btn'].forEach(function (id) {
-        var b = document.getElementById(id); b.disabled = false; b.style.opacity = '1';
-      });
+      var b = document.getElementById('list-more-btn'); b.disabled = false; b.style.opacity = '1';
     }
 
     // Entries saved in the last 30 seconds are kept locally and merged into
-    // every fetch, so a new sleep or feed shows up immediately even if the
+    // every fetch, so a new solids or feed entry shows up immediately even if the
     // sheet read happens to return slightly stale data.
     var pendingLocal = [];
 
@@ -1295,8 +1118,7 @@
       if (ret && ret.timestamp) {
         rememberLocal(ret);
         events = applyPendingLocal(events.slice()).sort(function (a, b) { return tsMs(b.timestamp) - tsMs(a.timestamp); });
-        var lf = events.find(function (e) { return e.type === 'feeding'; });
-        lastFeedTs = lf && lf.timestamp;
+        updateLastTimes();
         renderToday();
         scrollHome();
       }
@@ -1315,24 +1137,22 @@
         if (saved) {
           try {
             events = applyPendingLocal(usableEvents(saved)).sort(function (a, b) { return tsMs(b.timestamp) - tsMs(a.timestamp); });
-            var lf = events.find(function (e) { return e.type === 'feeding'; });
-            lastFeedTs = lf && lf.timestamp;
-            renderToday(); scrollHome();
+            updateLastTimes();
+            renderToday();
+            paintFoodCountFromSaved();
             paintedFromCache = true;
           } catch (err) { events = []; paintedFromCache = false; }
         }
       }
+      if (!silent) loadSolids();
       google.script.run.withFailureHandler(function (error) {
-        var list = document.getElementById('today-list');
+        var list = document.getElementById('list-items');
         if (!silent || !events.length) list.innerHTML = '<p style="color:var(--danger);font-size: calc(14px * var(--fs));">Couldn\'t load: ' + esc(error.message) + '</p>';
         if (rb) rb.classList.remove('spin');
       }).withSuccessHandler(function (data) {
         if (window.IsaacAuth) IsaacAuth.writeCache(data);
         events = applyPendingLocal(usableEvents(data)).sort(function (a, b) { return tsMs(b.timestamp) - tsMs(a.timestamp); });
-        var lastFeed = events.find(function (e) { return e.type === 'feeding'; });
-        lastFeedTs = lastFeed && lastFeed.timestamp;
-        var sb = document.getElementById('sleep-btn');
-        sb.dataset.busy = '0'; sb.disabled = false;
+        updateLastTimes();
         if (!silent) {
           extraDays = 0;
           olderEventsCache = null;
@@ -1345,20 +1165,15 @@
       }).getRecentEvents(RECENT_ROWS, true);
     }
 
-    // The "···" button reaches one more day back (timeline: at the top, list: at the bottom).
+    // The "···" button reaches one more day back.
     function showOlderLogs() {
       function extend() {
-        var prevHeight = document.documentElement.scrollHeight;
         extraDays++;
         renderToday();
-        // The timeline grows upward, so keep what you were looking at in place.
-        if (homeView === 'timeline') window.scrollTo(0, window.scrollY + (document.documentElement.scrollHeight - prevHeight));
         resetMoreBtns();
       }
-
-      ['show-more-btn', 'list-more-btn'].forEach(function (id) {
-        var b = document.getElementById(id); b.disabled = true; b.style.opacity = '0.5';
-      });
+      var btn = document.getElementById('list-more-btn');
+      btn.disabled = true; btn.style.opacity = '0.5';
       if (olderEventsCache) { extend(); return; }
 
       google.script.run.withSuccessHandler(function (data) {
@@ -1370,49 +1185,119 @@
       }).getAllEvents();
     }
 
-    // ── Sleep button and form ───────────────────────────────────────
-    function toggleSleep() {
-      var btn = document.getElementById('sleep-btn');
-      if (btn.dataset.busy === '1') return;
-      var open = currentOpenSleep();
-      btn.dataset.busy = '1'; btn.disabled = true;
-      document.getElementById('sleep-btn-label').textContent = open ? 'Waking up…' : 'Starting…';
-      var run = google.script.run
-        .withSuccessHandler(function (ret) { rememberLocal(ret); loadDashboard(); })
-        .withFailureHandler(function (error) {
-          btn.dataset.busy = '0'; btn.disabled = false;
-          updateSinceLabels();
-          alert('Couldn\'t update sleep: ' + error.message);
+    // ── New foods ───────────────────────────────────────────────────
+    // House rule: only one new food every few days. Change this number to
+    // make the wait longer or shorter.
+    var NEW_FOOD_MIN_DAYS = 5;
+    var FOODCOUNT_KEY = 'isaac-hq-foodcount';
+    var solidsAll = [];          // every solids entry in the Sheet (from getSolids)
+    var solidsLoaded = false;
+
+    // Every solids entry we know about. The recent rows in `events` are the
+    // freshest copy (they include what was just saved, or logged by someone
+    // else), so older history comes from the full list.
+    function allSolids(excludeRow) {
+      var cutoff = events.length ? Math.min.apply(null, events.map(function (e) { return tsMs(e.timestamp); })) : Infinity;
+      var recent = events.filter(function (e) { return e.type === 'solids'; });
+      var older = solidsAll.filter(function (e) { return e.type === 'solids' && tsMs(e.timestamp) < cutoff; });
+      return recent.concat(older).filter(function (e) { return !excludeRow || Number(e._row) !== excludeRow; });
+    }
+
+    // One record per food (case doesn't matter): times eaten, first and last day.
+    function foodIndex(list) {
+      var idx = {};
+      list.forEach(function (e) {
+        var t = tsMs(e.timestamp);
+        splitFoods(e.food).forEach(function (f) {
+          var k = f.toLowerCase();
+          var r = idx[k] || (idx[k] = { name: f, n: 0, first: t, last: t });
+          r.n++;
+          if (t < r.first) r.first = t;
+          if (t >= r.last) { r.last = t; r.name = f; }
         });
-      if (open) run.endSleep(); else run.startSleep();
+      });
+      return idx;
     }
 
-    var pendingSleepSeed = null;
-
-    // Tapping an empty spot in the sleep column starts a new sleep entry at
-    // that time. The column's top edge is `topMs`; each hour is PX_PER_HOUR
-    // tall, offset by TL_OFFSET.
-    function tapSleepColumn(ev, topMs) {
-      var rect = ev.currentTarget.getBoundingClientRect();
-      var hours = (ev.clientY - rect.top - TL_OFFSET) / PX_PER_HOUR;
-      var start = Math.round((topMs + hours * HOUR_MS) / 300000) * 300000;
-      var now = Date.now();
-      if (start > now) start = now - HOUR_MS;
-      var end = Math.min(start + HOUR_MS, now);
-      pendingEditEvent = null;
-      pendingSleepSeed = { start: start, end: end };
-      showView('log-sleep');
+    function statusFrom(names, day, atMs) {
+      var gap = Math.round((startOfDayMs(atMs) - day) / DAY_MS);
+      return { names: names, day: day, gap: gap, wait: Math.max(0, NEW_FOOD_MIN_DAYS - gap) };
     }
 
-    var sleepOngoing = false;
-
-    function setSleepOngoing(on) {
-      sleepOngoing = on;
-      document.getElementById('sleep-ongoing-btn').classList.toggle('active', on);
-      document.getElementById('sleep-end-wrap').classList.toggle('hidden', on);
-      updateSleepDuration();
+    // When was the most recent new food (as of `atMs`), and is the wait over?
+    function newFoodStatus(idx, atMs) {
+      var latest = -Infinity, names = [];
+      Object.keys(idx).forEach(function (k) {
+        var d = startOfDayMs(idx[k].first);
+        if (d > startOfDayMs(atMs)) return;
+        if (d > latest) { latest = d; names = [idx[k].name]; }
+        else if (d === latest) names.push(idx[k].name);
+      });
+      return names.length ? statusFrom(names, latest, atMs) : { none: true };
     }
 
+    // Top card: how many different foods he has had.
+    function showFoodCount(n) {
+      document.getElementById('foods-stat-value').textContent = n + (n === 1 ? ' food' : ' foods');
+    }
+
+    function paintFoodCount() {
+      if (!solidsLoaded) return;      // wait for the full history, or the count would be too low
+      var n = Object.keys(foodIndex(allSolids())).length;
+      showFoodCount(n);
+      try { localStorage.setItem(FOODCOUNT_KEY, String(n)); } catch (e) {}
+    }
+
+    // Until the full history arrives, show the count this phone saw last time.
+    function paintFoodCountFromSaved() {
+      if (solidsLoaded) return;
+      try {
+        var n = parseInt(localStorage.getItem(FOODCOUNT_KEY), 10);
+        if (!isNaN(n)) showFoodCount(n);
+      } catch (e) {}
+    }
+
+    function loadSolids() {
+      google.script.run.withSuccessHandler(function (data) {
+        solidsAll = usableEvents(data);
+        solidsLoaded = true;
+        paintFoodCount();
+        if (events.length && !document.getElementById('view-dashboard').classList.contains('hidden')) renderToday();
+        if (!document.getElementById('view-trends').classList.contains('hidden')) renderFoods();
+      }).withFailureHandler(function () {}).getSolids();
+    }
+
+    // As you type a food: is it new, and is it too soon after the last new one?
+    function updateNewHint() {
+      var el = document.getElementById('solids-newhint');
+      var foods = splitFoods(document.getElementById('solids-food').value);
+      if (!foods.length || !solidsLoaded) { el.classList.add('hidden'); return; }
+      var idx = foodIndex(allSolids(currentEditRow));
+      var seen = {}, fresh = [];
+      foods.forEach(function (f) {
+        var k = f.toLowerCase();
+        if (!idx[k] && !seen[k]) fresh.push(f);
+        seen[k] = 1;
+      });
+      var ts; try { ts = tsMs(getFormTimestamp('solids')); } catch (err) { ts = Date.now(); }
+      var msg, warn = false;
+      if (!fresh.length) {
+        msg = 'not new, he has had this before';
+      } else {
+        msg = 'new: ' + fresh.join(', ');
+        if (fresh.length > 1) { msg += ' (' + fresh.length + ' new at once)'; warn = true; }
+        var st = newFoodStatus(idx, ts);
+        if (!st.none && st.gap >= 0 && st.gap < NEW_FOOD_MIN_DAYS) {
+          msg += ' · last new food (' + st.names.join(', ') + ') was ' + (st.gap === 0 ? 'today' : st.gap + (st.gap === 1 ? ' day ago' : ' days ago'));
+          warn = true;
+        }
+      }
+      el.textContent = msg;
+      el.classList.toggle('warn', warn);
+      el.classList.remove('hidden');
+    }
+
+    // ── Solids form ─────────────────────────────────────────────────
     function setFormParts(target, parts) {
       document.getElementById(target + '-date').value = parts.date;
       document.getElementById(target + '-time-only').value = parts.time;
@@ -1420,65 +1305,66 @@
       updateTimeDisplay(target);
     }
 
-    function updateSleepDuration() {
-      var el = document.getElementById('sleep-duration');
-      try {
-        var s = new Date(getFormTimestamp('sleepstart')).getTime();
-        var en = sleepOngoing ? Date.now() : new Date(getFormTimestamp('sleepend')).getTime();
-        if (isNaN(s) || isNaN(en) || en <= s) { el.textContent = ''; return; }
-        el.textContent = sleepOngoing ? 'Asleep for ' + fmtDur((en - s) / 60000) : fmtDur((en - s) / 60000);
-      } catch (err) { el.textContent = ''; }
+    var solidsMixed = false;
+    function setSolidsMixed(on) {
+      solidsMixed = !!on;
+      paintToggle('solids-mixed-toggle', solidsMixed ? 'mixed' : 'plain');
     }
 
-    function openSleepForm() {
-      var editEv = (pendingEditEvent && pendingEditEvent.type === 'sleep') ? pendingEditEvent : null;
+    // "banana, oatmeal" counts as two foods.
+    function splitFoods(text) {
+      return String(text || '').split(',').map(function (f) { return f.trim(); }).filter(Boolean);
+    }
+
+    // Foods typed before, newest first, offered as suggestions while typing.
+    function paintFoodSuggestions() {
+      var idx = foodIndex(allSolids());
+      var out = Object.keys(idx).map(function (k) { return idx[k]; }).sort(function (a, b) { return b.last - a.last; }).slice(0, 60);
+      document.getElementById('solids-food-list').innerHTML = out.map(function (r) { return '<option value="' + esc(r.name) + '"></option>'; }).join('');
+    }
+
+    function openSolidsForm() {
+      var editEv = (pendingEditEvent && pendingEditEvent.type === 'solids') ? pendingEditEvent : null;
       pendingEditEvent = null;
       currentEditRow = editEv ? editEv._row : null;
       currentEditLoggedBy = editEv ? editEv.logged_by : null;
       currentEditOrigTs = editEv ? editEv.timestamp : null;
 
-      document.getElementById('sleep-form-title').textContent = editEv ? 'Edit Sleep' : 'Log Sleep';
-      document.getElementById('sleep-form-subtitle').textContent = editEv ? 'Editing an existing entry' : 'Add a nap you forgot to track';
+      document.getElementById('solids-form-title').textContent = editEv ? 'Edit Solids' : 'Log Solids';
+      document.getElementById('solids-form-subtitle').textContent = editEv ? 'Editing an existing entry' : 'What did Isaac eat?';
 
       if (editEv) {
-        setFormParts('sleepstart', tsToParts(editEv.timestamp));
-        setFormParts('sleepend', editEv.end_timestamp ? tsToParts(editEv.end_timestamp) : nowLocalParts());
-        setSleepOngoing(!editEv.end_timestamp);
+        setFormParts('solids', tsToParts(editEv.timestamp));
+        document.getElementById('solids-food').value = editEv.food || '';
+        setSolidsMixed(editEv.subtype === 'mixed');
       } else {
-        var seed = pendingSleepSeed || { start: Date.now() - HOUR_MS, end: Date.now() };
-        pendingSleepSeed = null;
-        setFormParts('sleepstart', tsToParts(new Date(seed.start).toISOString()));
-        setFormParts('sleepend', tsToParts(new Date(seed.end).toISOString()));
-        setSleepOngoing(false);
+        setFormParts('solids', nowLocalParts());
+        document.getElementById('solids-food').value = '';
+        setSolidsMixed(false);
       }
-      var saveBtn = document.getElementById('sleep-save-btn');
+      paintFoodSuggestions();
+      var saveBtn = document.getElementById('solids-save-btn');
       saveBtn.disabled = false; saveBtn.textContent = 'Save';
       updateTrashBtns();
-      document.getElementById('sleep-error').classList.add('hidden');
-      updateSleepDuration();
+      document.getElementById('solids-error').classList.add('hidden');
+      updateNewHint();
     }
 
-    function saveSleep() {
-      var errEl = document.getElementById('sleep-error');
-      var startIso, endIso = '';
-      try {
-        startIso = getFormTimestamp('sleepstart');
-        if (!sleepOngoing) endIso = getFormTimestamp('sleepend');
-      } catch (err) {
-        errEl.textContent = 'Pick a start and end time'; errEl.classList.remove('hidden'); return;
-      }
-      if (!sleepOngoing && new Date(endIso) <= new Date(startIso)) {
-        errEl.textContent = 'Woke up needs to be after fell asleep'; errEl.classList.remove('hidden'); return;
-      }
+    function saveSolids() {
+      var errEl = document.getElementById('solids-error');
+      var food = splitFoods(document.getElementById('solids-food').value).join(', ');
+      if (!food) { errEl.textContent = 'Add what he ate'; errEl.classList.remove('hidden'); return; }
+      var ts;
+      try { ts = getFormTimestamp('solids'); } catch (err) { errEl.textContent = 'Pick a time'; errEl.classList.remove('hidden'); return; }
       errEl.classList.add('hidden');
 
-      var event = { timestamp: startIso, type: 'sleep', subtype: '', end_timestamp: endIso };
+      var event = { timestamp: ts, type: 'solids', subtype: solidsMixed ? 'mixed' : 'plain', food: food };
       if (currentEditRow) {
         event._row = currentEditRow;
         event.logged_by = currentEditLoggedBy;
         event._orig_ts = currentEditOrigTs;
       }
-      var saveBtn = document.getElementById('sleep-save-btn');
+      var saveBtn = document.getElementById('solids-save-btn');
       saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
       google.script.run
         .withSuccessHandler(function (ret) { afterSave(ret); })
@@ -1495,162 +1381,25 @@
       var ds = startOfDayMs(dayMs), de = ds + DAY_MS;
       var oz = evs.filter(function (e) { var t = tsMs(e.timestamp); return e.type === 'feeding' && t >= ds && t < de; })
         .reduce(function (sum, e) { var v = parseFloat(e.amount_oz); return sum + (isNaN(v) ? 0 : v); }, 0);
-      return { oz: Math.round(oz * 100) / 100, sleepMin: sleepMinutesInRange(evs, ds, de) };
+      return { oz: Math.round(oz * 100) / 100, solids: solidsInRange(evs, ds, de) };
     }
 
-    function median(arr) {
-      if (!arr.length) return null;
-      var a = arr.slice().sort(function (x, y) { return x - y; });
-      var m = Math.floor(a.length / 2);
-      return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
-    }
-
-    function minOfDay(ms) {
-      var d = new Date(ms);
-      return d.getHours() * 60 + d.getMinutes();
-    }
-
-    function clockLabel(mins) {
-      mins = Math.round(mins / 5) * 5;
-      var h = Math.floor(mins / 60) % 24, m = mins % 60;
-      var d = new Date(2000, 0, 1, h, m);
-      return clockStr(d);
-    }
-
-    // Seven 9am-to-9am windows (oldest first) with each day's sleep blocks,
-    // measured in ms from the window start. Shared by the chart and "usual day".
-    // 9am is when Isaac is reliably awake (after the early-morning nap), so the
-    // night and that early nap stay together in one column.
-    var WINDOW_HOUR = 9;
-    function buildSleepWindows() {
-      var now = Date.now(), nd = new Date(now);
-      var d0 = nd.getHours() >= WINDOW_HOUR ? nd.getDate() : nd.getDate() - 1;   // the day the current window began
-      var sleeps = events.filter(function (e) { return e.type === 'sleep'; })
-        .map(function (e) { return { s: tsMs(e.timestamp), e: sleepEndMs(e) }; });
-      var cols = [];
-      for (var k = 6; k >= 0; k--) {
-        var start = new Date(nd.getFullYear(), nd.getMonth(), d0 - k, WINDOW_HOUR, 0).getTime();
-        var end = new Date(nd.getFullYear(), nd.getMonth(), d0 - k + 1, WINDOW_HOUR, 0).getTime(), blocks = [];
-        sleeps.forEach(function (x) {
-          var bs = Math.max(x.s, start), be = Math.min(x.e, end, now);
-          if (be > bs) blocks.push({ s: bs - start, e: be - start });
-        });
-        blocks.sort(function (m, n) { return m.s - n.s; });
-        cols.push({
-          label: k === 0 ? 'Today' : new Date(start).toLocaleDateString([], { weekday: 'short' }),
-          blocks: blocks,
-          // bedtime: the first long sleep that starts from 5pm on
-          night: blocks.filter(function (x) { return x.s >= 8 * HOUR_MS && x.e - x.s >= 4 * HOUR_MS; })[0] || null,
-          // naps: daytime sleeps before bedtime, plus a nap after about 5am (the early-morning nap).
-          // Short wake-ups in the middle of the night are not counted as naps.
-          naps: blocks.filter(function (x, i, all) {
-            var nt = all.filter(function (y) { return y.s >= 8 * HOUR_MS && y.e - y.s >= 4 * HOUR_MS; })[0];
-            if (nt && x === nt) return false;
-            return nt ? (x.s < nt.s || x.s >= 20 * HOUR_MS) : x.s < 20 * HOUR_MS;
-          }),
-          total: blocks.reduce(function (t, x) { return t + (x.e - x.s); }, 0)
-        });
-      }
-      return cols;
-    }
-
-    // The typical day from the finished windows. Naps are grouped by time of day
-    // (not by their order in the day), so a day with an extra nap doesn't shift
-    // the others.
-    function computeUsual(cols) {
-      var done = cols.slice(0, 6).filter(function (c) { return c.blocks.length; });
-      if (done.length < 3) return null;
-      var nights = done.filter(function (c) { return c.night; });
-      var counts = done.map(function (c) { return c.naps.length; });
-      var k = Math.max(0, Math.min(5, Math.round(median(counts) || 0)));
-      var pts = [];
-      done.forEach(function (c, di) { c.naps.forEach(function (n) { pts.push({ s: n.s, e: n.e, day: di }); }); });
-      pts.sort(function (x, y) { return x.s - y.s; });
-      var naps = [];
-      if (k > 0 && pts.length >= k) {
-        var centers = [];
-        for (var i = 0; i < k; i++) centers.push(pts[Math.floor((i + 0.5) * pts.length / k)].s);
-        var groups;
-        for (var it = 0; it < 12; it++) {
-          groups = centers.map(function () { return []; });
-          pts.forEach(function (pt) {
-            var best = 0;
-            centers.forEach(function (c, ci) { if (Math.abs(pt.s - c) < Math.abs(pt.s - centers[best])) best = ci; });
-            groups[best].push(pt);
-          });
-          centers = centers.map(function (c, ci) {
-            return groups[ci].length ? groups[ci].reduce(function (t, pt) { return t + pt.s; }, 0) / groups[ci].length : c;
-          });
-        }
-        groups.forEach(function (g) {
-          var days = {}; g.forEach(function (pt) { days[pt.day] = 1; });
-          if (Object.keys(days).length >= done.length * 0.4) {
-            naps.push({ s: median(g.map(function (pt) { return pt.s; })), e: median(g.map(function (pt) { return pt.e; })) });
-          }
-        });
-        naps.sort(function (x, y) { return x.s - y.s; });
-      }
-      var night = nights.length >= 3
-        ? { s: median(nights.map(function (c) { return c.night.s; })), e: median(nights.map(function (c) { return c.night.e; })) }
-        : null;
-      var gaps = [];
-      done.forEach(function (c) {
-        for (var j = 1; j < c.blocks.length; j++) {
-          var g = (c.blocks[j].s - c.blocks[j - 1].e) / 60000;
-          if (g > 0 && g < 8 * 60) gaps.push(g);
-        }
-      });
-      return {
-        night: night, naps: naps, napsPerDay: Math.round(median(counts) || 0),
-        awake: gaps.length ? gaps.reduce(function (t, g) { return t + g; }, 0) / gaps.length : null
-      };
-    }
-
-    // One column per day (oldest to newest), time running down. Every column
-    // runs 9am to 9am, so the night and the early-morning nap stay in one piece
-    // and the columns only shift once a day, at 9am.
-    function renderPattern() {
-      var PX = 14, HH = 24 * PX, ticks = ['9a', '12p', '3p', '6p', '9p', '12a', '3a', '6a', '9a'];
-      var cols = buildSleepWindows();
-      function blk(x, cls) {
-        return '<div class="wk-blk' + cls + '" style="top:' + (x.s / HOUR_MS * PX) + 'px;height:' + Math.max((x.e - x.s) / HOUR_MS * PX, 2) + 'px;"></div>';
-      }
-      var u = computeUsual(cols), usual = [];
-      if (u) { if (u.night) usual.push(u.night); u.naps.forEach(function (n) { usual.push(n); }); }
-      var grid = ticks.map(function (t, i) {
-        return '<div class="wk-line" style="top:' + (i * 3 * PX) + 'px;"></div><span class="wk-tick" style="top:' + (i * 3 * PX - 4) + 'px;">' + t + '</span>';
-      }).join('');
-      var html = '<div class="wk"><div class="wk-grid" style="height:' + HH + 'px;">' + grid + '</div><div class="wk-cols">' +
-        cols.map(function (c, i) {
-          var n = c.naps.length;
-          return '<div class="wk-col"><div class="wk-head' + (i === 6 ? ' today' : '') + '">' + c.label + '</div>' +
-            '<div class="wk-track" style="height:' + HH + 'px;">' + c.blocks.map(function (x) { return blk(x, ''); }).join('') + '</div>' +
-            '<div class="wk-tot">' + (c.blocks.length ? Math.round(c.total / HOUR_MS) + 'h' : '-') + '</div>' +
-            '<div class="wk-sub">' + (c.blocks.length ? n + ' nap' + (n === 1 ? '' : 's') : '') + '</div></div>';
-        }).join('') +
-        '<div class="wk-col usual-col"><div class="wk-head usual">usual</div><div class="wk-track" style="height:' + HH + 'px;">' + usual.map(function (x) { return blk(x, ' usual'); }).join('') + '</div></div>' + '</div></div>';
-      document.getElementById('pattern-rows').innerHTML = html;
-    }
-
-    function renderUsualDay() {
-      var el = document.getElementById('usual-day');
-      var u = computeUsual(buildSleepWindows());
-      if (!u) {
-        el.innerHTML = '<p style="font-size: calc(13px * var(--fs));color:var(--text-muted);margin:0;">Log a few days of sleep to see Isaac\'s usual day.</p>';
-        return;
-      }
-      var rows = [];
-      function row(dot, k, v, soft) { rows.push('<div class="ud-row"><span class="k"><span class="dot ' + dot + '"></span>' + k + '</span><span class="v' + (soft ? ' soft' : '') + '">' + v + '</span></div>'); }
-      function clk(offMs) { return clockLabel((WINDOW_HOUR * 60 + offMs / 60000) % 1440); }
-      if (u.night) row('wake', 'wake up', clk(u.night.e));
-      // in clock order from wake-up: the early-morning nap first, then the daytime ones
-      var ordered = u.naps.filter(function (n) { return n.s >= 20 * HOUR_MS; }).concat(u.naps.filter(function (n) { return n.s < 20 * HOUR_MS; }));
-      ordered.forEach(function (n, i) { row('', 'nap ' + (i + 1), clk(n.s)); });
-      if (u.night) row('bed', 'bedtime', clk(u.night.s));
-      row('none', 'avg wake window', u.awake === null ? '-' : fmtDur(u.awake), true);
-      row('none', 'naps per day', String(u.napsPerDay), true);
-      var html = '<div class="ud-card">' + rows.join('') + '</div>';
-      el.innerHTML = html;
+    // Every food tried so far, newest introduction first.
+    function renderFoods() {
+      var idx = foodIndex(allSolids());
+      var rows = Object.keys(idx).map(function (k) { return idx[k]; }).sort(function (a, b) { return b.first - a.first; });
+      document.getElementById('foods-title').textContent = rows.length ? 'Foods so far (' + rows.length + ')' : 'Foods so far';
+      document.getElementById('foods-rule').textContent = 'new foods: one at a time, ' + NEW_FOOD_MIN_DAYS + '+ days apart';
+      var st = newFoodStatus(idx, Date.now());
+      document.getElementById('foods-status').textContent = st.none ? '' :
+        (st.wait > 0 ? 'next new food ok in ' + st.wait + (st.wait === 1 ? ' day' : ' days') : 'ok to try a new food') +
+        ' (last: ' + st.names.join(', ') + ', ' + (st.gap <= 0 ? 'today' : st.gap + 'd ago') + ')';
+      document.getElementById('foods-list').innerHTML = rows.length
+        ? '<div class="ud-card">' + rows.map(function (r) {
+            var when = new Date(r.first).toLocaleDateString([], { month: 'short', day: 'numeric' });
+            return '<div class="ud-row"><span class="k">' + esc(r.name) + '</span><span class="v soft">first ' + when + ' · ' + r.n + 'x</span></div>';
+          }).join('') + '</div>'
+        : '<p style="color:var(--text-muted);font-size: calc(14px * var(--fs));margin:0;">No solids logged yet.</p>';
     }
 
     function renderTrendDayRow(dayMs, sourceEvents) {
@@ -1662,7 +1411,7 @@
         : s.oz + 'oz';
       return '<div style="background:var(--surface);border-radius:18px;padding:10px 16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow-low);">' +
         '<span style="font-size: calc(14px * var(--fs));font-weight:600;">' + label + '</span>' +
-        '<span style="font-size: calc(13px * var(--fs));color:var(--text-mid);">' + fmtDur(s.sleepMin) + ' sleep · ' + oz + '</span></div>';
+        '<span style="font-size: calc(13px * var(--fs));color:var(--text-mid);">' + solidsLabel(s.solids) + ' · ' + oz + '</span></div>';
     }
 
     var TRENDS_INITIAL_DAYS = 7;
@@ -1682,18 +1431,19 @@
 
     function renderTrends() {
       var today = computeDaySummary(startOfDayMs(Date.now()), events);
-      document.getElementById('trend-today-sleep').textContent = fmtDur(today.sleepMin);
+      document.getElementById('trend-today-solids').textContent = String(today.solids);
       document.getElementById('trend-today-oz').textContent = today.oz + 'oz';
 
-      renderPattern();
-      renderUsualDay();
+      renderFoods();
 
       document.getElementById('trends-list').innerHTML = trendListDays(TRENDS_INITIAL_DAYS).map(function (d) { return renderTrendDayRow(d, events); }).join('');
       document.getElementById('trends-show-more-btn').classList.remove('hidden');
     }
 
-    // The home screen only loads recent rows; Trends needs about two weeks.
+    // The home screen only loads recent rows; Trends needs about two weeks,
+    // and the foods list needs every solids entry.
     function refreshForTrends() {
+      loadSolids();
       google.script.run.withSuccessHandler(function (data) {
         events = applyPendingLocal(usableEvents(data)).sort(function (a, b) { return tsMs(b.timestamp) - tsMs(a.timestamp); });
         if (!document.getElementById('view-trends').classList.contains('hidden')) renderTrends();
@@ -1874,7 +1624,7 @@
     var deleteKind = null;
 
     function updateTrashBtns() {
-      ['feed', 'sleep'].forEach(function (kind) {
+      ['feed', 'solids'].forEach(function (kind) {
         document.getElementById(kind + '-trash-btn').classList.toggle('hidden', !currentEditRow);
       });
     }
@@ -1914,8 +1664,7 @@
       pendingLocal = [];
       olderEventsCache = null;
       events = events.filter(function (e) { return e._row !== row; });
-      var lf = events.find(function (e) { return e.type === 'feeding'; });
-      lastFeedTs = lf && lf.timestamp;
+      updateLastTimes();
       renderToday();
       showView('dashboard');
     }
@@ -1956,7 +1705,7 @@
         .saveEvent(event);
     }
 
-    // Keep the timeline current without a manual refresh: poll while the
+    // Keep the list current without a manual refresh: poll while the
     // dashboard is open, and reload the moment the app comes back to the
     // foreground (phones suspend pages in the background).
     function dashboardVisible() {
@@ -1965,7 +1714,6 @@
     setInterval(function () { if (dashboardVisible()) loadDashboard(true); }, 60000);
     document.addEventListener('visibilitychange', function () { if (dashboardVisible()) loadDashboard(true); });
 
-    applyHomeView();
     loadDashboard();
   </script>
 
