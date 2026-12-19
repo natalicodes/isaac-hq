@@ -49,6 +49,7 @@
       --solid-bg: #FBDCC8;
       --solid-text: #9A4A24;
       --solid-ink: #9A4A24;
+      --solid-tint: rgba(251, 220, 200, 0.38);
       --feed-ink: #1F5C7A;
     }
     @media (prefers-color-scheme: dark) {
@@ -73,6 +74,7 @@
         --solid-bg: #D9A07C;
         --solid-text: #2E1608;
         --solid-ink: #D9A07C;
+        --solid-tint: rgba(217, 160, 124, 0.14);
         --feed-ink: #7E9FB3;
       }
     }
@@ -97,6 +99,7 @@
       --solid-bg: #D9A07C;
       --solid-text: #2E1608;
       --solid-ink: #D9A07C;
+      --solid-tint: rgba(217, 160, 124, 0.14);
       --feed-ink: #7E9FB3;
     }
     * { box-sizing: border-box; }
@@ -228,11 +231,13 @@
     .day-head:first-child { margin-top: 0; }
     .day-head b { font-size: calc(14px * var(--fs)); font-weight: 700; color: var(--text-mid); }
     .day-head span { font-size: calc(12px * var(--fs)); color: var(--text-mid); }
-    .li-card { background: var(--surface); border-radius: 18px; padding: 9px 14px 9px 9px; display: flex; align-items: center; gap: 12px; margin-bottom: 8px; cursor: pointer; transition: transform 0.1s ease; }
-    .li-card { box-shadow: var(--shadow-low); }
-    .li-card:active { transform: scale(0.98); }
-    .li-card:has(.log-badge.feed) { border-top: 5px solid var(--feed-bg); }
-    .li-card:has(.log-badge.solid) { border-top: 5px solid var(--solid-bg); }
+    /* One card per day, entries as rows inside it */
+    .day-card { background: var(--surface); border-radius: 18px; border-top: 5px solid var(--feed-bg); box-shadow: var(--shadow-low); overflow: hidden; margin-bottom: 8px; }
+    .li-row { padding: 9px 14px 9px 10px; display: flex; align-items: center; gap: 12px; cursor: pointer; border-bottom: 1px solid var(--border); transition: background 0.1s ease; }
+    .li-row:last-child { border-bottom: none; }
+    .li-row:active { background: var(--surface-muted); }
+    .li-row.solid { background: var(--solid-tint); }
+    .li-row .log-badge { width: 34px; height: 34px; font-size: calc(16px * var(--fs)); }
     .li-body { flex: 1; min-width: 0; }
     .li-main { font-size: calc(15px * var(--fs)); font-weight: 700; color: var(--text-mid); }
     .li-sub { font-size: calc(12px * var(--fs)); color: var(--text-mid); }
@@ -1056,14 +1061,16 @@
       var fromMs = startOfDayMs(Date.now()) - (1 + extraDays) * DAY_MS;
       var shown = src.filter(function (e) { return tsMs(e.timestamp) >= fromMs; })
         .sort(function (a, b) { return tsMs(b.timestamp) - tsMs(a.timestamp); });
-      var html = '', lastDay = null;
+      var html = '', lastDay = null, open = false;
       var tries = tryNumbers();
       shown.forEach(function (e) {
         var dayMs = startOfDayMs(tsMs(e.timestamp));
         if (dayMs !== lastDay) {
+          if (open) html += '</div>';
           lastDay = dayMs;
           var sum = computeDaySummary(dayMs, src);
-          html += '<div class="day-head"><b>' + dayHeadLabel(dayMs) + '</b><span>' + sum.oz + 'oz · ' + solidsLabel(sum.solids) + '</span></div>';
+          html += '<div class="day-head"><b>' + dayHeadLabel(dayMs) + '</b><span>' + sum.oz + 'oz · ' + solidsLabel(sum.solids) + '</span></div><div class="day-card">';
+          open = true;
         }
         var feed = e.type === 'feeding';
         var main = fmtClock(tsMs(e.timestamp));
@@ -1072,11 +1079,12 @@
         else { pill = esc(e.food || 'solids'); sub = solidsSub(e, tries); }
         var cls = feed ? 'feed' : 'solid';
         var blank = isBlankOz(e);
-        html += '<div class="li-card" onclick="' + (blank ? 'quickOz(' : 'editEvent(') + (Number(e._row) || 0) + ')">' +
+        html += '<div class="li-row ' + cls + '" onclick="' + (blank ? 'quickOz(' : 'editEvent(') + (Number(e._row) || 0) + ')">' +
           '<div class="log-badge ' + cls + '">' + (feed ? '🍼' : '🥣') + '</div>' +
           '<div class="li-body"><div class="li-main">' + main + '</div><div class="li-sub">' + sub + '</div></div>' +
           '<span class="li-pill ' + (blank && e.subtype === 'bottle' ? 'blank' : cls) + '">' + pill + '</span></div>';
       });
+      if (open) html += '</div>';
       document.getElementById('list-items').innerHTML = html || '<p style="color:var(--text-muted);font-size: calc(14px * var(--fs));">Nothing logged yet.</p>';
 
       var earliest = src.length ? Math.min.apply(null, src.map(function (e) { return tsMs(e.timestamp); })) : Infinity;
