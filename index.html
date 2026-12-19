@@ -49,7 +49,6 @@
       --solid-bg: #FBDCC8;
       --solid-text: #9A4A24;
       --solid-ink: #9A4A24;
-      --solid-tint: rgba(251, 220, 200, 0.38);
       --feed-ink: #1F5C7A;
     }
     @media (prefers-color-scheme: dark) {
@@ -74,7 +73,6 @@
         --solid-bg: #D9A07C;
         --solid-text: #2E1608;
         --solid-ink: #D9A07C;
-        --solid-tint: rgba(217, 160, 124, 0.14);
         --feed-ink: #7E9FB3;
       }
     }
@@ -99,7 +97,6 @@
       --solid-bg: #D9A07C;
       --solid-text: #2E1608;
       --solid-ink: #D9A07C;
-      --solid-tint: rgba(217, 160, 124, 0.14);
       --feed-ink: #7E9FB3;
     }
     * { box-sizing: border-box; }
@@ -232,11 +229,10 @@
     .day-head b { font-size: calc(14px * var(--fs)); font-weight: 700; color: var(--text-mid); }
     .day-head span { font-size: calc(12px * var(--fs)); color: var(--text-mid); }
     /* One card per day, entries as rows inside it */
-    .day-card { background: var(--surface); border-radius: 18px; border-top: 5px solid var(--feed-bg); box-shadow: var(--shadow-low); overflow: hidden; margin-bottom: 8px; }
+    .day-card { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow-low); overflow: hidden; margin-bottom: 8px; }
     .li-row { padding: 9px 14px 9px 10px; display: flex; align-items: center; gap: 12px; cursor: pointer; border-bottom: 1px solid var(--border); transition: background 0.1s ease; }
     .li-row:last-child { border-bottom: none; }
     .li-row:active { background: var(--surface-muted); }
-    .li-row.solid { background: var(--solid-tint); }
     .li-row .log-badge { width: 34px; height: 34px; font-size: calc(16px * var(--fs)); }
     .li-body { flex: 1; min-width: 0; }
     .li-main { font-size: calc(15px * var(--fs)); font-weight: 700; color: var(--text-mid); }
